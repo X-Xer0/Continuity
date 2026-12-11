@@ -5,3 +5,6 @@ logs/
 .env
 *.local
 __pycache__/
+
+# Local-only private reference (never commit)
+.local-reference/
