@@ -6,12 +6,17 @@
 #   ck-mirror --wifi             force Wi-Fi transport
 #   ck-mirror --pair IP:PORT [CODE]  pair using the code from the phone's wireless-debug screen
 #   ck-mirror --connect IP:PORT  connect over Wi-Fi
-#   ck-mirror --setup-usb        one-shot: switch USB-connected phone to fixed wireless port REDACTED-ADB-PORT
+#   ck-mirror --setup-usb        one-shot: switch USB-connected phone to the fixed wireless ADB port (local config)
 #   ck-mirror --doctor           show adb device state
 #   ck-mirror --kill             stop the adb server
 #   ck-mirror --audio            enable audio forwarding
 #   extra args are passed through to scrcpy
 set -euo pipefail
+
+# Local port assignments live in the gitignored .local-reference/ports.env
+__ck_repo_dir="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.."
+[[ -f "$__ck_repo_dir/.local-reference/ports.env" ]] && source "$__ck_repo_dir/.local-reference/ports.env"
+ADB_PORT="${CK_ADB_PORT:-}"
 
 command -v adb >/dev/null 2>&1   || { echo "ck-mirror: adb missing (pacman -S android-tools)" >&2; exit 1; }
 command -v scrcpy >/dev/null 2>&1 || { echo "ck-mirror: scrcpy missing" >&2; exit 1; }
@@ -40,12 +45,13 @@ while (($#)); do
       shift
       usb="$(adb devices 2>/dev/null | awk 'NR>1 && $2=="device" && $1 !~ /:/ {print $1; exit}')"
       [[ -n "$usb" ]] || { echo "ck-mirror: no USB device in 'device' state (enable USB debugging, replug cable)" >&2; exit 2; }
+      [[ -n "$ADB_PORT" ]] || { echo "ck-mirror: CK_ADB_PORT not set (see .local-reference/ports.env)" >&2; exit 2; }
       ip="$(adb -s "$usb" shell ip -4 addr show wlan0 2>/dev/null | awk '/inet /{print $2}' | cut -d/ -f1 | head -1)"
       [[ -n "$ip" ]] || { echo "ck-mirror: could not read phone wlan0 IP" >&2; exit 2; }
       echo "USB device: $usb | phone wlan0 IP: $ip"
-      adb -s "$usb" tcpip REDACTED-ADB-PORT
+      adb -s "$usb" tcpip "$ADB_PORT"
       sleep 2
-      adb connect "$ip:REDACTED-ADB-PORT"
+      adb connect "$ip:$ADB_PORT"
       exit 0 ;;
     --doctor) adb devices -l; exit 0 ;;
     --kill)   adb kill-server; echo "adb server stopped"; exit 0 ;;

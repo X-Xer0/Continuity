@@ -2,7 +2,8 @@
 # 00-preflight.sh — read-only environment recon for continuity-kit.
 # Usage:
 #   ./install/00-preflight.sh           # print report + write log
-#   ./install/00-preflight.sh --write   # also append a dated block to docs/RECON.md
+#   ./install/00-preflight.sh --write   # also append a dated block to the gitignored .local-reference/RECON-latest.md
+# WARNING: preflight output contains IPs/versions — never commit it to the public repo.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -88,7 +89,7 @@ if [[ "$WRITE" -eq 1 ]]; then
     echo '```'
     cat "$LOG"
     echo '```'
-  } >> "$REPO/docs/RECON.md"
-  echo "appended to docs/RECON.md"
+  } >> "$REPO/.local-reference/RECON-latest.md"
+  echo "appended to .local-reference/RECON-latest.md (gitignored)"
 fi
 echo "log: $LOG"

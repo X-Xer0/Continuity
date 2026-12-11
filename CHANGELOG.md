@@ -5,7 +5,7 @@
 ### Added — 2026-10-14
 - Phase 00: repo scaffold, live recon report (`docs/RECON.md`), ADRs, discrepancies log
 - Phase 01: idempotent package installer + preflight script; package set verified
-  (kdeconnect REDACTED-VERSION, scrcpy REDACTED-VERSION, android-tools 37, syncthing REDACTED-VERSION, localsend REDACTED-VERSION)
+  (exact component versions recorded only in the local reference)
 - Phase 02: Hyprland UserConfigs integration (`02-Continuity.conf` + source line),
   waybar module + include wiring, safe `--apply/--restore` config writer,
   wl-clip-persist running; kdeconnectd running
@@ -28,7 +28,7 @@
   storage (6,046 files / ~6.9 GB, 6,046 pull errors). Transfer stopped, nothing deleted.
   Fix deferred by user: recreate folder pair with dedicated `Sync/continuity` path
 - AT-11 blocked: stale wireless-debug port (rotates); requires fresh pairing-dialog values
-- Mirror pipeline completed: USB → `adb tcpip REDACTED-ADB-PORT` → wireless mirror running; `ck-mirror`
+- Mirror pipeline completed: USB → `adb tcpip` (fixed local port) → wireless mirror running; `ck-mirror`
   now prefers the wireless device and gained `--setup-usb` for post-reboot recovery
 
 ### Wrapped — 2026-10-14 (v0.9.1)

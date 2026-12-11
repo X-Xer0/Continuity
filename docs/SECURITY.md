@@ -4,7 +4,7 @@ Threat model: trusted home LAN. Nothing here is safe on hostile networks.
 
 ## Version floors (CVE-driven)
 - KDE Connect desktop ≥ 25.12 (CVE-2025-66270 auth bypass, CVE-2025-32900 spoofing).
-  This machine: REDACTED-VERSION ✔
+  Verify the installed version locally (records kept in local reference).
 - KDE Connect Android ≥ 1.34.4 (same fixes). Verify on phone.
 - Keep KDE Connect, LocalSend, scrcpy updated (monthly `pacman -Syu`).
 
@@ -18,7 +18,7 @@ Threat model: trusted home LAN. Nothing here is safe on hostile networks.
 - LocalSend: Quick Save on + destination `~/continuity` + PIN on phone.
 - No secrets in the repo: no device IDs, ADB keys, IPs, SMS content. `.gitignore` covers logs/backups.
 - ADB hygiene: `ck-mirror --kill` after mirroring; Wireless debugging off when idle;
-  never expose port REDACTED-ADB-PORT beyond the LAN.
+  never expose the ADB TCP port beyond the LAN.
 - Backups: `install/30-apply-config.sh --restore` tested once before declaring v1.0.
 
 ## Trusted components

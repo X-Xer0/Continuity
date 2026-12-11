@@ -11,9 +11,9 @@
    │                        laptop (Arch + Hyprland)            │
    │                                                            │
    │  CONTROL  kdeconnectd  ──► swaync notifications, SMS,      │
-   │            (TCP REDACTED-KDECONNECT-PORTS / UDP REDACTED-KDECONNECT-DISCOVERY-PORT)  clipboard, commands │
+   │            (KDE Connect ports — see local reference)  clipboard, commands │
    │                                                            │
-   │  DATA     localsend(-cli) (TCP/UDP REDACTED-LOCALSEND-PORT)  big files       │
+   │  DATA     localsend(-cli) (LocalSend port — see local reference)  big files       │
    │                                                            │
    │  PIXEL    adb + scrcpy  (USB or wireless debugging)        │
    │                                                            │

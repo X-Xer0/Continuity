@@ -9,5 +9,5 @@
 5. **No active firewall manager** (no ufw/firewalld service); nft binary present.
    nftables template shipped for manual review only. No rules applied.
 6. **Laptop currently has no wlan0 address; a USB interface is active**
-   (`REDACTED-IFACE`, REDACTED-IP) — possibly USB tethering. Pairing instructions
+   a USB interface is active (address redacted — see local reference) — possibly USB tethering. Pairing instructions
    accept any shared LAN (Wi-Fi / tether / hotspot).

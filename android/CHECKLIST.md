@@ -1,4 +1,4 @@
-# Android checklist — Android phone (Android 11 / Android)
+# Android checklist — Android phone (Android 11)
 
 Agent: hand this file to the user. Everything below is phone-side.
 Do the steps in order. The laptop is already configured.

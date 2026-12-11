@@ -1,4 +1,4 @@
-# CAPABILITY MATRIX — honest status for THIS setup (Hyprland laptop + Android phone, Android 11)
+# CAPABILITY MATRIX — honest status for THIS setup (Hyprland laptop + Android phone)
 
 | Capability | Status | Delivered by | Notes |
 |---|---|---|---|

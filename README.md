@@ -1,6 +1,6 @@
 # continuity-kit
 
-Wireless phone↔laptop integration for Arch Linux + Hyprland (laptop) + Android phone (Android 11).
+Wireless phone↔laptop integration for Arch Linux + Hyprland + Android phone.
 
 Apple/Google/Samsung-style continuity built by composing existing FOSS tools — no custom protocols.
 
@@ -10,7 +10,7 @@ Apple/Google/Samsung-style continuity built by composing existing FOSS tools —
 |---|---|---|
 | Control | KDE Connect | notifications, clipboard, SMS, run commands, media, touchpad, ping, SFTP |
 | Data | LocalSend | fast large file/message transfer both directions |
-| Pixel | scrcpy | phone screen mirror + control over ADB (USB preferred, Wi-Fi fixed port REDACTED-ADB-PORT) |
+| Pixel | scrcpy | phone screen mirror + control over ADB (USB preferred, Wi-Fi fixed ADB port (local config)) |
 
 LAN-only. No cloud accounts. No rooting/flashing.
 
@@ -35,7 +35,7 @@ supports `--dry-run` (default), `--apply`, `--restore`.
 
 - **Working + verified**: KDE Connect control plane (notifications, SMS, clipboard,
   run-commands, ping/ring/lock), file share both ways, LocalSend, scrcpy mirroring
-  (USB preferred; Wi-Fi fixed port REDACTED-ADB-PORT with `--setup-usb` recovery), receive folder
+  (USB preferred; Wi-Fi fixed ADB port (local config) with `--setup-usb` recovery), receive folder
   `~/continuity`, doctor 9/9 green, rollback (`--restore`) proven.
 - **Open items**: reboot spot-check, then `v1.0.0`.
 - 08 (Quick Share interop): optional/deferred.

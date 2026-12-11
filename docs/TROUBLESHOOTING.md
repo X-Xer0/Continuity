@@ -8,7 +8,7 @@
 
 ## KDE Connect
 - **Not appearing in device list**: same network? `kdeconnectd` running (`pgrep -x kdeconnectd`)?
-  UDP REDACTED-KDECONNECT-DISCOVERY-PORT broadcast blocked? Try `kdeconnect-cli --refresh`. Check firewall rules
+  KDE Connect discovery broadcast blocked? Try `kdeconnect-cli --refresh`. Check firewall rules
   (`install/20-firewall.sh`). Guest Wi-Fi with client isolation breaks this — use phone hotspot.
 - **Disconnects after ~30 s**: phone killed the app. Re-apply android/CHECKLIST.md §3 (battery + autostart + recents lock).
 - **Clipboard sync not working (Wayland limitation, known)**:
@@ -23,7 +23,7 @@
   check battery/autostart again.
 
 ## LocalSend
-- **Devices not discovering each other**: port REDACTED-LOCALSEND-PORT TCP+UDP must be open locally;
+- **Devices not discovering each other**: the LocalSend port (TCP+UDP) must be open locally;
   same subnet check; AP isolation breaks discovery → hotspot fallback.
 - **CLI note**: `localsend-cli` is an interactive TUI. Usage: `localsend-cli -f <file>` then
   press the number of the target device. It is NOT `localsend-cli send ...`.
@@ -34,8 +34,8 @@
 - **Port changes after reboot**: Android 11 wireless debugging picks a random port.
   Re-run `ck-mirror --pair` (new code) then `ck-mirror --connect`.
 - **`adb: no devices`**: enable Wireless debugging, same network as laptop.
-- **Only USB available**: enable USB debugging, plug in, `adb tcpip REDACTED-ADB-PORT`,
-  then `ck-mirror --connect <phone-ip>:REDACTED-ADB-PORT` (documented fallback).
+- **Only USB available**: enable USB debugging, plug in, `adb tcpip` (fixed local port — see local reference),
+  then `ck-mirror --connect <phone-ip>:<adb-port>` (documented fallback).
 - Hygiene: `ck-mirror --kill` (stops adb server) when done.
 
 ## Waybar

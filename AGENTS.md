@@ -26,7 +26,8 @@ This repo configures the user's LIVE machine. Read the full execution plan
 ## Scripts
 - `#!/usr/bin/env bash` + `set -euo pipefail`. Idempotent. `--dry-run` default
   for home-config writers. Quote expansions. `local` in functions.
-- No hardcoded `~` inside scripts; use `$HOME`, `$XDG_*`.
+- No hardcoded `/home/<user>` inside scripts; use `$HOME`, `$XDG_*`.
+- Private setup details (ports, addresses, exact versions, device inventory) live only in the gitignored `.local-reference/` directory. Never commit or push it.
 - Log to `~/.local/state/continuity-kit/logs/`.
 - Must pass `bash -n` and `shellcheck -S warning` (`tests/smoke.sh`).
 
