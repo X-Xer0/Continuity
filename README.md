@@ -1,47 +1,73 @@
-# continuity-kit
+<h1 align="center">Continuity</h1>
 
-Wireless phone↔laptop integration for Arch Linux + Hyprland + Android phone.
+<p align="center">Wireless phone and laptop integration for Arch Linux with Hyprland and an Android phone, built from existing free tools.</p>
 
-Apple/Google/Samsung-style continuity built by composing existing FOSS tools — no custom protocols.
+---
 
-## Stack (3 planes)
+[Quick start](#quick-start) · [What it does](#what-it-does) · [Project layout](#project-layout)
 
-| Plane | Tool | Purpose |
-|---|---|---|
-| Control | KDE Connect | notifications, clipboard, SMS, run commands, media, touchpad, ping, SFTP |
-| Data | LocalSend | fast large file/message transfer both directions |
-| Pixel | scrcpy | phone screen mirror + control over ADB (USB preferred, Wi-Fi fixed ADB port (local config)) |
+---
 
-LAN-only. No cloud accounts. No rooting/flashing.
+Continuity connects your Android phone and your laptop over your local
+network only — no cloud accounts, no rooting or flashing the phone. It is a
+set of small shell scripts and ready-made configs that combine KDE Connect
+(for notifications, clipboard, SMS, and control), LocalSend (for file
+transfer), and scrcpy (for mirroring and controlling the phone screen). It is
+made for someone running Arch Linux with the Hyprland window manager.
 
-## Quickstart (after full setup)
+## Quick start
+
+Check your system, install the needed packages, apply the configs and
+helper commands, then run the health check:
 
 ```bash
-~/.local/bin/ck-doctor           # health check, exit 0 = healthy
-~/.local/bin/ck-menu             # launcher menu: send, mirror, ring, SMS, folders
-~/.local/bin/ck-send <file>      # send file to phone via KDE Connect
-~/.local/bin/ck-mirror           # mirror phone screen (USB if attached, else Wi-Fi)
-~/.local/bin/ck-mirror --usb     # force USB transport
-~/.local/bin/ck-mirror --setup-usb  # after phone reboot: restore fixed wireless port
+./install/00-preflight.sh
+./install/10-packages.sh --yes
+./install/30-apply-config.sh --apply
+~/.local/bin/ck-doctor
 ```
 
-## Repo layout
+`00-preflight.sh` only reports what it finds. `10-packages.sh --yes` installs
+the missing Arch packages (it prompts for sudo). `30-apply-config.sh` is a
+dry run by default; with `--apply` it backs up the files it changes, symlinks
+the `ck-*` commands into `~/.local/bin/`, and adds the Hyprland and Waybar
+config from `configs/`. `ck-doctor` exits 0 when the setup is healthy.
 
-See execution plan + `docs/RUNBOOK.md`.
-`install/30-apply-config.sh` is the ONLY writer of home configs; it backs up first and
-supports `--dry-run` (default), `--apply`, `--restore`.
+Gotcha: the firewall helper (`install/20-firewall.sh`) needs port values in a
+local, git-ignored `.local-reference/ports.env` file that is not in this
+repo, and the phone still needs the KDE Connect and LocalSend apps set up —
+see [docs/RUNBOOK.md](docs/RUNBOOK.md) and
+[android/CHECKLIST.md](android/CHECKLIST.md).
 
-## Status (2026-10-22, v0.9.2)
+## What it does
 
-- **Working + verified**: KDE Connect control plane (notifications, SMS, clipboard,
-  run-commands, ping/ring/lock), file share both ways, LocalSend, scrcpy mirroring
-  (USB preferred; Wi-Fi fixed ADB port (local config) with `--setup-usb` recovery), receive folder
-  `~/continuity`, doctor 9/9 green, rollback (`--restore`) proven.
-- **Open items**: reboot spot-check, then `v1.0.0`.
-- 08 (Quick Share interop): optional/deferred.
-- Details: `docs/TEST_RESULTS.md`, `docs/CAPABILITY_MATRIX.md`, `docs/RUNBOOK.md`.
+Three parts, all over your local network:
 
-### LocalSend CLI note
-`localsend-cli` is an interactive TUI: `localsend-cli -f <file>` then pick the device
-number. It is not a `send` subcommand.
+| Plane | Tool | What it is for |
+|---|---|---|
+| Control | KDE Connect | Notifications, clipboard, SMS, media, ring and lock |
+| Data | LocalSend | Sending files and messages both ways |
+| Pixel | scrcpy | Mirroring and controlling the phone screen over ADB |
 
+Commands installed into `~/.local/bin/`: `ck-menu` (launcher menu),
+`ck-status` (what is connected), `ck-doctor` (health check), `ck-send`
+(send a file to the phone), and `ck-mirror` (mirror the screen, USB first,
+otherwise Wi-Fi). Files sent to the laptop land in `~/continuity`.
+
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the
+design, [docs/SECURITY.md](docs/SECURITY.md) covers the safety choices, and
+[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) covers problems.
+Uninstall/restore is handled by `install/90-uninstall.sh` and
+`./install/30-apply-config.sh --restore`.
+
+## Project layout
+
+```
+Continuity/
+├── bin/         # ck-* commands (doctor, menu, mirror, send, status)
+├── install/     # numbered setup scripts, preflight to uninstall
+├── configs/     # Hyprland, Waybar, KDE Connect, and firewall configs
+├── docs/        # runbook, architecture, security, and test notes
+├── android/     # phone setup checklist
+└── tests/       # smoke test for the scripts
+```
